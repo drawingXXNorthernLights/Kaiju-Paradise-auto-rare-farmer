@@ -1,0 +1,434 @@
+-- Services
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+
+-- Clean up existing GUI if it already exists
+if CoreGui:FindFirstChild("CombinedSlimeHub") then
+   CoreGui.CombinedSlimeHub:Destroy()
+end
+
+-- Create ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "CombinedSlimeHub"
+ScreenGui.Parent = CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.ResetOnSpawn = false
+
+-- Create Main Compact Frame with Modern Glass Aesthetic (Tightly cropped height)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 250, 0, 195)
+MainFrame.Position = UDim2.new(0.5, -125, 0.2, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 10)
+UICorner.Parent = MainFrame
+
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Color = Color3.fromRGB(50, 50, 60)
+UIStroke.Thickness = 1.5
+UIStroke.Parent = MainFrame
+
+-- Top Bar (Draggable Area)
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 30)
+TopBar.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+TopBar.BorderSizePixel = 0
+TopBar.Active = true
+TopBar.Parent = MainFrame
+
+local TopBarCorner = Instance.new("UICorner")
+TopBarCorner.CornerRadius = UDim.new(0, 10)
+TopBarCorner.Parent = TopBar
+
+-- Square off bottom corners of TopBar
+local FixBottom = Instance.new("Frame")
+FixBottom.Size = UDim2.new(1, 0, 0, 6)
+FixBottom.Position = UDim2.new(0, 0, 1, -6)
+FixBottom.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+FixBottom.BorderSizePixel = 0
+FixBottom.Parent = TopBar
+
+-- Accent Glow Line under TopBar
+local AccentBar = Instance.new("Frame")
+AccentBar.Size = UDim2.new(1, 0, 0, 2)
+AccentBar.Position = UDim2.new(0, 0, 1, 0)
+AccentBar.BackgroundColor3 = Color3.fromRGB(80, 140, 255)
+AccentBar.BorderSizePixel = 0
+AccentBar.Parent = TopBar
+
+-- Title Text
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -75, 1, 0)
+Title.Position = UDim2.new(0, 12, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "✨ Slime Hub"
+Title.TextColor3 = Color3.fromRGB(240, 240, 245)
+Title.TextSize = 13
+Title.Font = Enum.Font.GothamBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TopBar
+
+-- Close Button (X)
+local CloseButton = Instance.new("TextButton")
+CloseButton.Size = UDim2.new(0, 22, 0, 22)
+CloseButton.Position = UDim2.new(1, -26, 0.5, -11)
+CloseButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+CloseButton.BackgroundTransparency = 0.2
+CloseButton.Text = "×"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 15
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Active = true
+CloseButton.Parent = TopBar
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseButton
+
+-- Minimize Button (-)
+local MinimizeButton = Instance.new("TextButton")
+MinimizeButton.Size = UDim2.new(0, 22, 0, 22)
+MinimizeButton.Position = UDim2.new(1, -52, 0.5, -11)
+MinimizeButton.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
+MinimizeButton.BackgroundTransparency = 0.2
+MinimizeButton.Text = "-"
+MinimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeButton.TextSize = 13
+MinimizeButton.Font = Enum.Font.GothamBold
+MinimizeButton.Active = true
+MinimizeButton.Parent = TopBar
+
+local MinCorner = Instance.new("UICorner")
+MinCorner.CornerRadius = UDim.new(0, 6)
+MinCorner.Parent = MinimizeButton
+
+-- Inner Content Background Container
+local ContentBox = Instance.new("Frame")
+ContentBox.Size = UDim2.new(1, -16, 1, -38)
+ContentBox.Position = UDim2.new(0, 8, 0, 34)
+ContentBox.BackgroundColor3 = Color3.fromRGB(16, 16, 20)
+ContentBox.BorderSizePixel = 0
+ContentBox.Active = true
+ContentBox.Parent = MainFrame
+
+local ContentCorner = Instance.new("UICorner")
+ContentCorner.CornerRadius = UDim.new(0, 8)
+ContentCorner.Parent = ContentBox
+
+-- "You got:" Label
+local TopTextLabel = Instance.new("TextLabel")
+TopTextLabel.Size = UDim2.new(1, 0, 0, 14)
+TopTextLabel.Position = UDim2.new(0, 0, 0, 5)
+TopTextLabel.BackgroundTransparency = 1
+TopTextLabel.Text = "You got:"
+TopTextLabel.TextColor3 = Color3.fromRGB(140, 140, 155)
+TopTextLabel.TextSize = 11
+TopTextLabel.Font = Enum.Font.GothamMedium
+TopTextLabel.TextXAlignment = Enum.TextXAlignment.Center
+TopTextLabel.Parent = ContentBox
+
+-- "[Colour here]" Label (Centered, Big & Bold)
+local ValueTextLabel = Instance.new("TextLabel")
+ValueTextLabel.Size = UDim2.new(1, 0, 0, 22)
+ValueTextLabel.Position = UDim2.new(0, 0, 0, 17)
+ValueTextLabel.BackgroundTransparency = 1
+ValueTextLabel.Text = "Waiting for colour. . ."
+ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+ValueTextLabel.TextSize = 14
+ValueTextLabel.Font = Enum.Font.GothamBold
+ValueTextLabel.TextXAlignment = Enum.TextXAlignment.Center
+ValueTextLabel.Parent = ContentBox
+
+-- Create Auto Farm Toggle Button inside Hub
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Size = UDim2.new(1, -12, 0, 26)
+ToggleButton.Position = UDim2.new(0, 6, 0, 43)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Text = "Auto Farm: OFF"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 11
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.Active = true
+ToggleButton.Parent = ContentBox
+
+local ButtonCorner = Instance.new("UICorner")
+ButtonCorner.CornerRadius = UDim.new(0, 6)
+ButtonCorner.Parent = ToggleButton
+
+-- Delay Adjustment Label & Input Box Container
+local DelayLabel = Instance.new("TextLabel")
+DelayLabel.Size = UDim2.new(0, 110, 0, 24)
+DelayLabel.Position = UDim2.new(0, 6, 0, 73)
+DelayLabel.BackgroundTransparency = 1
+DelayLabel.Text = "Reset Delay (s):"
+DelayLabel.TextColor3 = Color3.fromRGB(180, 180, 195)
+DelayLabel.TextSize = 11
+DelayLabel.Font = Enum.Font.GothamMedium
+DelayLabel.TextXAlignment = Enum.TextXAlignment.Left
+DelayLabel.Parent = ContentBox
+
+local DelayBox = Instance.new("TextBox")
+DelayBox.Name = "DelayBox"
+DelayBox.Size = UDim2.new(0, 80, 0, 24)
+DelayBox.Position = UDim2.new(1, -86, 0, 73)
+DelayBox.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+DelayBox.BorderSizePixel = 0
+DelayBox.Text = "2"
+DelayBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+DelayBox.TextSize = 12
+DelayBox.Font = Enum.Font.GothamBold
+DelayBox.ClearTextOnFocus = false
+DelayBox.Parent = ContentBox
+
+local BoxCorner = Instance.new("UICorner")
+BoxCorner.CornerRadius = UDim.new(0, 6)
+BoxCorner.Parent = DelayBox
+
+-- Variables for Farmer State
+local autoFarmActive = false
+local isLocked = false
+local lastDetectedName = ""
+local resetQueued = false
+
+-- Helper function to trigger character reset safely
+local function triggerReset()
+   local character = LocalPlayer.Character
+   if character and character:FindFirstChild("Humanoid") and character.Humanoid.Health > 0 then
+      character.Humanoid.Health = 0
+   end
+end
+
+-- Function to completely unlock and set UI back to active farming state
+local function unlockSystem(keepActive)
+   isLocked = false
+   resetQueued = false
+   if keepActive then
+      autoFarmActive = true
+      ToggleButton.Text = "Auto Farm: ON"
+      TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(40, 160, 80)}):Play()
+   else
+      autoFarmActive = false
+      ToggleButton.Text = "Auto Farm: OFF"
+      TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
+   end
+   lastDetectedName = ""
+end
+
+-- Toggle Button Logic
+ToggleButton.MouseButton1Click:Connect(function()
+   if isLocked then
+      unlockSystem(false)
+      return
+   end
+
+   autoFarmActive = not autoFarmActive
+   resetQueued = false
+   
+   if autoFarmActive then
+      ToggleButton.Text = "Auto Farm: ON"
+      TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(40, 160, 80)}):Play()
+   else
+      ToggleButton.Text = "Auto Farm: OFF"
+      TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
+   end
+end)
+
+-- Validate Input Box Number Changes
+DelayBox.FocusLost:Connect(function(enterPressed)
+   local num = tonumber(DelayBox.Text)
+   if not num or num < 0 then
+      DelayBox.Text = "0"
+   else
+      DelayBox.Text = tostring(math.clamp(num, 0, 30))
+   end
+   resetQueued = false
+end)
+
+-- Button Actions (Close & Minimize)
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+local minimized = false
+MinimizeButton.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    if minimized then
+        MinimizeButton.Text = "+"
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 250, 0, 30)}):Play()
+        ContentBox.Visible = false
+    else
+        MinimizeButton.Text = "-"
+        ContentBox.Visible = true
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 250, 0, 195)}):Play()
+    end
+end)
+
+-- Safe UI Draggable Implementation (Stops camera movement while dragging)
+local dragging, dragStart, startPos
+
+TopBar.InputBegan:Connect(function(input)
+   if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+      dragging = true
+      dragStart = input.Position
+      startPos = MainFrame.Position
+      
+      input.Changed:Connect(function()
+         if input.UserInputState == Enum.UserInputState.End then
+            dragging = false
+         end
+      end)
+   end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+   if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+      local delta = input.Position - dragStart
+      MainFrame.Position = UDim2.new(
+         startPos.X.Scale, 
+         startPos.X.Offset + delta.X, 
+         startPos.Y.Scale, 
+         startPos.Y.Offset + delta.Y
+      )
+   end
+end)
+
+-- Color matching function with rare detection formatting
+local function getReadableColorName(color)
+    local r, g, b = math.floor(color.R * 255), math.floor(color.G * 255), math.floor(color.B * 255)
+
+    if math.abs(r - 0) <= 3 and math.abs(g - 242) <= 3 and math.abs(b - 247) <= 3 then
+        return "! 💎 DIAMOND 💎 !", Color3.fromRGB(0, 242, 247), true
+    elseif r > 180 and g > 150 and b < 120 then
+        return "! 💛 GOLD 💛 !", Color3.fromRGB(255, 215, 0), true
+    elseif math.abs(r - 0) <= 3 and math.abs(g - 243) <= 3 and math.abs(b - 255) <= 3 then
+        return "Cyan", Color3.fromRGB(0, 243, 255), false
+    elseif math.abs(r - 126) <= 6 and math.abs(g - 253) <= 6 and math.abs(b - 63) <= 6 then
+        return "Lime 🟩", Color3.fromRGB(126, 253, 63), false
+    elseif math.abs(r - 115) <= 6 and math.abs(g - 30) <= 6 and math.abs(b - 255) <= 6 then
+        return "Purple 💜", Color3.fromRGB(115, 30, 255), false
+    elseif r <= 40 and g >= 190 and b >= 100 and b <= 210 then
+        return "Aqua 💧", Color3.fromRGB(0, 255, 143), false
+    elseif math.abs(r - 241) <= 10 and math.abs(g - 66) <= 10 and math.abs(b - 109) <= 10 then
+        return "Pink 🌸", Color3.fromRGB(241, 66, 109), false
+    else
+        return nil, nil, false
+    end
+end
+
+-- Track character death: reset states safely
+LocalPlayer.CharacterAdded:Connect(function(newChar)
+    local wasLocked = isLocked
+    local shouldKeepActive = autoFarmActive or wasLocked
+    
+    unlockSystem(shouldKeepActive)
+    
+    ValueTextLabel.Text = "Waiting for colour. . ."
+    ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    TweenService:Create(AccentBar, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(80, 140, 255)}):Play()
+end)
+
+-- Helper function to check if player has morphed into a slime
+local function isInfestedOrSlime(character)
+    for _, part in ipairs(character:GetDescendants()) do
+        if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" and part.Transparency < 0.8 then
+            local name, _, _ = getReadableColorName(part.Color)
+            if name then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+-- Combined Ultra-Fast Color Identifier & Auto-Farmer Loop with Adjustable User Delay
+RunService.RenderStepped:Connect(function()
+   local character = LocalPlayer.Character
+   if not character or not character:FindFirstChild("Humanoid") or character.Humanoid.Health <= 0 then
+      if lastDetectedName ~= "" and not isLocked then
+         lastDetectedName = ""
+         resetQueued = false
+         ValueTextLabel.Text = "Waiting for colour. . ."
+         ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+         TweenService:Create(AccentBar, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(80, 140, 255)}):Play()
+      end
+      return
+   end
+   
+   local foundColor, foundTheme, foundRare = nil, nil, false
+   
+   for _, part in ipairs(character:GetDescendants()) do
+      if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" and part.Transparency < 0.8 then
+         local name, theme, isRare = getReadableColorName(part.Color)
+         if name then
+            foundColor = name
+            foundTheme = theme
+            foundRare = isRare
+            break
+         end
+      end
+   end
+   
+   if foundColor then
+      if lastDetectedName ~= foundColor then
+         lastDetectedName = foundColor
+         ValueTextLabel.Text = foundColor
+         ValueTextLabel.TextColor3 = foundTheme
+         TweenService:Create(AccentBar, TweenInfo.new(0.05), {BackgroundColor3 = foundTheme}):Play()
+         
+         if foundRare then
+            -- STOP auto farming immediately upon hitting Gold or Diamond and lock down
+            autoFarmActive = false
+            isLocked = true
+            resetQueued = false
+            ToggleButton.Text = "RARE FOUND! (Click to Unlock)"
+            ToggleButton.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+         end
+      end
+   else
+      if lastDetectedName ~= "Waiting" and not isLocked then
+         lastDetectedName = "Waiting"
+         resetQueued = false
+         ValueTextLabel.Text = "Waiting for colour. . ."
+         ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+         TweenService:Create(AccentBar, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(80, 140, 255)}):Play()
+      end
+   end
+   
+   -- Execute Auto-Farmer logic if enabled, not locked, and player is infected
+   if autoFarmActive and not foundRare and not isLocked then
+      if isInfestedOrSlime(character) then
+         local humanoid = character:FindFirstChild("Humanoid")
+         if humanoid and humanoid.Health > 0 then
+            local userDelay = tonumber(DelayBox.Text) or 0
+            
+            if userDelay <= 0 then
+               -- Instant Reset Mode
+               triggerReset()
+            else
+               -- Custom User Delay Mode
+               if not resetQueued then
+                  resetQueued = true
+                  task.spawn(function()
+                     task.wait(userDelay)
+                     if autoFarmActive and not isLocked then
+                        triggerReset()
+                     end
+                     resetQueued = false
+                  end)
+               end
+            end
+         end
+      end
+   end
+end)
