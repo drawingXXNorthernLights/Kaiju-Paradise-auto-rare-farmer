@@ -21,7 +21,7 @@ ScreenGui.ResetOnSpawn = false
 -- Create Main Compact Frame with Modern Glass Aesthetic (Tightly cropped height)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 250, 0, 135)
+MainFrame.Size = UDim2.new(0, 250, 0, 115)
 MainFrame.Position = UDim2.new(0.5, -125, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
