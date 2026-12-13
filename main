@@ -18,10 +18,10 @@ ScreenGui.Parent = CoreGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.ResetOnSpawn = false
 
--- Create Main Frame (Taller to neatly fit dry-streak tracker)
+-- Create Main Frame (Taller to comfortably fit the chance readouts)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 260, 0, 295)
+MainFrame.Size = UDim2.new(0, 260, 0, 285)
 MainFrame.Position = UDim2.new(0.5, -130, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
@@ -70,7 +70,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -75, 1, 0)
 Title.Position = UDim2.new(0, 12, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "✨ Slime Hub & Streak"
+Title.Text = "✨ Slime Hub & Odds"
 Title.TextColor3 = Color3.fromRGB(240, 240, 245)
 Title.TextSize = 13
 Title.Font = Enum.Font.GothamBold
@@ -216,7 +216,7 @@ StatsLabel.Parent = ContentBox
 local GoldChanceLabel = Instance.new("TextLabel")
 GoldChanceLabel.Name = "GoldChanceLabel"
 GoldChanceLabel.Size = UDim2.new(1, -12, 0, 18)
-GoldChanceLabel.Position = UDim2.new(0, 6, 0, 110)
+GoldChanceLabel.Position = UDim2.new(0, 6, 0, 112)
 GoldChanceLabel.BackgroundTransparency = 1
 GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%)"
 GoldChanceLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
@@ -229,7 +229,7 @@ GoldChanceLabel.Parent = ContentBox
 local DiaChanceLabel = Instance.new("TextLabel")
 DiaChanceLabel.Name = "DiaChanceLabel"
 DiaChanceLabel.Size = UDim2.new(1, -12, 0, 18)
-DiaChanceLabel.Position = UDim2.new(0, 6, 0, 128)
+DiaChanceLabel.Position = UDim2.new(0, 6, 0, 132)
 DiaChanceLabel.BackgroundTransparency = 1
 DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%)"
 DiaChanceLabel.TextColor3 = Color3.fromRGB(0, 242, 247)
@@ -238,24 +238,11 @@ DiaChanceLabel.Font = Enum.Font.GothamBold
 DiaChanceLabel.TextXAlignment = Enum.TextXAlignment.Center
 DiaChanceLabel.Parent = ContentBox
 
--- Dry Streak Tracker Label
-local StreakLabel = Instance.new("TextLabel")
-StreakLabel.Name = "StreakLabel"
-StreakLabel.Size = UDim2.new(1, -12, 0, 18)
-StreakLabel.Position = UDim2.new(0, 6, 0, 146)
-StreakLabel.BackgroundTransparency = 1
-StreakLabel.Text = "Dry Streak (No Rare): 0 rolls"
-StreakLabel.TextColor3 = Color3.fromRGB(255, 120, 120)
-StreakLabel.TextSize = 10
-StreakLabel.Font = Enum.Font.GothamBold
-StreakLabel.TextXAlignment = Enum.TextXAlignment.Center
-StreakLabel.Parent = ContentBox
-
 -- Unload Hub Button
 local UnloadButton = Instance.new("TextButton")
 UnloadButton.Name = "UnloadButton"
 UnloadButton.Size = UDim2.new(1, -12, 0, 24)
-UnloadButton.Position = UDim2.new(0, 6, 0, 170)
+UnloadButton.Position = UDim2.new(0, 6, 0, 154)
 UnloadButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
 UnloadButton.BackgroundTransparency = 0.2
 UnloadButton.Text = "Unload Hub"
@@ -284,7 +271,7 @@ ConfirmOverlay.Parent = MainFrame
 
 local ConfirmText = Instance.new("TextLabel")
 ConfirmText.Size = UDim2.new(1, 0, 0, 40)
-ConfirmText.Position = UDim2.new(0, 0, 0, 40)
+ConfirmText.Position = UDim2.new(0, 0, 0, 35)
 ConfirmText.BackgroundTransparency = 1
 ConfirmText.Text = "Are you sure you want\nto unload the script hub?"
 ConfirmText.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -295,7 +282,7 @@ ConfirmText.Parent = ConfirmOverlay
 
 local YesButton = Instance.new("TextButton")
 YesButton.Size = UDim2.new(0, 95, 0, 28)
-YesButton.Position = UDim2.new(0, 15, 0, 105)
+YesButton.Position = UDim2.new(0, 15, 0, 95)
 YesButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
 YesButton.Text = "Yes, Unload"
 YesButton.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -310,7 +297,7 @@ YesCorner.Parent = YesButton
 
 local NoButton = Instance.new("TextButton")
 NoButton.Size = UDim2.new(0, 95, 0, 28)
-NoButton.Position = UDim2.new(1, -110, 0, 105)
+NoButton.Position = UDim2.new(1, -110, 0, 95)
 NoButton.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
 NoButton.Text = "Cancel"
 NoButton.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -345,18 +332,17 @@ local resetQueued = false
 local totalRolls = 0
 local goldCount = 0
 local diamondCount = 0
-local dryStreak = 0
 local hasCountedCurrentLife = false
 
 -- Dynamic Server Odds Updater
 local function updateServerOdds()
     local playerCount = #Players:GetPlayers()
     if playerCount >= 15 then
-        GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%) [15+ Players]"
-        DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%) [15+ Players]"
+        GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%)"
+        DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%)"
     else
-        GoldChanceLabel.Text = "Gold chance - 1/750 (0.13%) [<15]"
-        DiaChanceLabel.Text = "Dia chance - 1/1500 (0.07%) [<15]"
+        GoldChanceLabel.Text = "Gold chance - 1/750 (0.13%)"
+        DiaChanceLabel.Text = "Dia chance - 1/1500 (0.07%)"
     end
 end
 
@@ -427,7 +413,7 @@ MinimizeButton.MouseButton1Click:Connect(function()
     else
         MinimizeButton.Text = "-"
         ContentBox.Visible = true
-        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 295)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 285)}):Play()
     end
 end)
 
@@ -543,20 +529,12 @@ RunService.RenderStepped:Connect(function()
       if not hasCountedCurrentLife then
          hasCountedCurrentLife = true
          totalRolls = totalRolls + 1
-         
-         if foundRare then
-             dryStreak = 0 -- Reset dry streak on hitting a rare!
-             if string.find(foundColor, "GOLD") then
-                goldCount = goldCount + 1
-             elseif string.find(foundColor, "DIAMOND") then
-                diamondCount = diamondCount + 1
-             end
-         else
-             dryStreak = dryStreak + 1 -- Increase dry streak on common rolls
+         if string.find(foundColor, "GOLD") then
+            goldCount = goldCount + 1
+         elseif string.find(foundColor, "DIAMOND") then
+            diamondCount = diamondCount + 1
          end
-
          StatsLabel.Text = string.format("Rolls: %d | Golds: %d | Diamonds: %d", totalRolls, goldCount, diamondCount)
-         StreakLabel.Text = string.format("Dry Streak (No Rare): %d rolls", dryStreak)
       end
 
       if lastDetectedName ~= foundColor then
