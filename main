@@ -49,6 +49,7 @@ local TopBarCorner = Instance.new("UICorner")
 TopBarCorner.CornerRadius = UDim.new(0, 10)
 TopBarCorner.Parent = TopBar
 
+-- Square off bottom corners of TopBar
 local FixBottom = Instance.new("Frame")
 FixBottom.Size = UDim2.new(1, 0, 0, 6)
 FixBottom.Position = UDim2.new(0, 0, 1, -6)
@@ -56,6 +57,7 @@ FixBottom.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
 FixBottom.BorderSizePixel = 0
 FixBottom.Parent = TopBar
 
+-- Accent Glow Line under TopBar
 local AccentBar = Instance.new("Frame")
 AccentBar.Size = UDim2.new(1, 0, 0, 2)
 AccentBar.Position = UDim2.new(0, 0, 1, 0)
@@ -124,7 +126,7 @@ local ContentCorner = Instance.new("UICorner")
 ContentCorner.CornerRadius = UDim.new(0, 8)
 ContentCorner.Parent = ContentBox
 
--- Labels & Buttons
+-- "You got:" Label
 local TopTextLabel = Instance.new("TextLabel")
 TopTextLabel.Size = UDim2.new(1, 0, 0, 14)
 TopTextLabel.Position = UDim2.new(0, 0, 0, 5)
@@ -136,6 +138,7 @@ TopTextLabel.Font = Enum.Font.GothamMedium
 TopTextLabel.TextXAlignment = Enum.TextXAlignment.Center
 TopTextLabel.Parent = ContentBox
 
+-- "[Colour here]" Label (Centered, Big & Bold)
 local ValueTextLabel = Instance.new("TextLabel")
 ValueTextLabel.Size = UDim2.new(1, 0, 0, 20)
 ValueTextLabel.Position = UDim2.new(0, 0, 0, 18)
@@ -147,6 +150,7 @@ ValueTextLabel.Font = Enum.Font.GothamBold
 ValueTextLabel.TextXAlignment = Enum.TextXAlignment.Center
 ValueTextLabel.Parent = ContentBox
 
+-- Create Auto Farm Toggle Button inside Hub
 local ToggleButton = Instance.new("TextButton")
 ToggleButton.Name = "ToggleButton"
 ToggleButton.Size = UDim2.new(1, -12, 0, 26)
@@ -165,6 +169,7 @@ local ButtonCorner = Instance.new("UICorner")
 ButtonCorner.CornerRadius = UDim.new(0, 6)
 ButtonCorner.Parent = ToggleButton
 
+-- Delay Adjustment Label & Input Box Container
 local DelayLabel = Instance.new("TextLabel")
 DelayLabel.Size = UDim2.new(0, 110, 0, 22)
 DelayLabel.Position = UDim2.new(0, 6, 0, 71)
@@ -194,6 +199,7 @@ local BoxCorner = Instance.new("UICorner")
 BoxCorner.CornerRadius = UDim.new(0, 6)
 BoxCorner.Parent = DelayBox
 
+-- Stats Tracker Display Section
 local StatsLabel = Instance.new("TextLabel")
 StatsLabel.Name = "StatsLabel"
 StatsLabel.Size = UDim2.new(1, -12, 0, 20)
@@ -206,6 +212,7 @@ StatsLabel.Font = Enum.Font.GothamSemibold
 StatsLabel.TextXAlignment = Enum.TextXAlignment.Center
 StatsLabel.Parent = ContentBox
 
+-- Unload Hub Button
 local UnloadButton = Instance.new("TextButton")
 UnloadButton.Name = "UnloadButton"
 UnloadButton.Size = UDim2.new(1, -12, 0, 24)
@@ -224,7 +231,9 @@ local UnloadCorner = Instance.new("UICorner")
 UnloadCorner.CornerRadius = UDim.new(0, 6)
 UnloadCorner.Parent = UnloadButton
 
--- Confirm Overlay
+-- ==========================================
+-- ARE YOU SURE? CONFIRMATION OVERLAY PROMPT
+-- ==========================================
 local ConfirmOverlay = Instance.new("Frame")
 ConfirmOverlay.Name = "ConfirmOverlay"
 ConfirmOverlay.Size = UDim2.new(1, 0, 1, 0)
@@ -275,11 +284,20 @@ local NoCorner = Instance.new("UICorner")
 NoCorner.CornerRadius = UDim.new(0, 6)
 NoCorner.Parent = NoButton
 
-UnloadButton.MouseButton1Click:Connect(function() ConfirmOverlay.Visible = true end)
-NoButton.MouseButton1Click:Connect(function() ConfirmOverlay.Visible = false end)
-YesButton.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+-- Unload Button Trigger Logic
+UnloadButton.MouseButton1Click:Connect(function()
+    ConfirmOverlay.Visible = true
+end)
 
--- Farmer State Variables
+NoButton.MouseButton1Click:Connect(function()
+    ConfirmOverlay.Visible = false
+end)
+
+YesButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Variables for Farmer State & Stats Tracking
 local autoFarmActive = false
 local isLocked = false
 local lastDetectedName = ""
@@ -308,7 +326,7 @@ local function unlockSystem()
    TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
 end
 
--- Toggle Button Logic
+-- Toggle Button Logic (Fixed to properly process unlock clicks)
 ToggleButton.MouseButton1Click:Connect(function()
    if isLocked then
       unlockSystem()
