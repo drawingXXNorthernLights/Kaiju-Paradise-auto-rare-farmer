@@ -18,10 +18,10 @@ ScreenGui.Parent = CoreGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.ResetOnSpawn = false
 
--- Create Main Frame with Comfortable Spacing
+-- Create Main Frame
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 260, 0, 195)
+MainFrame.Size = UDim2.new(0, 260, 0, 220)
 MainFrame.Position = UDim2.new(0.5, -130, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
@@ -70,7 +70,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -75, 1, 0)
 Title.Position = UDim2.new(0, 12, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "✨ Slime Hub"
+Title.Text = "✨ Slime Hub & Stats"
 Title.TextColor3 = Color3.fromRGB(240, 240, 245)
 Title.TextSize = 13
 Title.Font = Enum.Font.GothamBold
@@ -88,6 +88,7 @@ CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 CloseButton.TextSize = 15
 CloseButton.Font = Enum.Font.GothamBold
 CloseButton.Active = true
+CloseButton.ZIndex = 2
 CloseButton.Parent = TopBar
 
 local CloseCorner = Instance.new("UICorner")
@@ -105,13 +106,14 @@ MinimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 MinimizeButton.TextSize = 13
 MinimizeButton.Font = Enum.Font.GothamBold
 MinimizeButton.Active = true
+MinimizeButton.ZIndex = 2
 MinimizeButton.Parent = TopBar
 
 local MinCorner = Instance.new("UICorner")
 MinCorner.CornerRadius = UDim.new(0, 6)
 MinCorner.Parent = MinimizeButton
 
--- Inner Content Background Container (Spaced out nicely)
+-- Inner Content Background Container
 local ContentBox = Instance.new("Frame")
 ContentBox.Size = UDim2.new(1, -16, 1, -44)
 ContentBox.Position = UDim2.new(0, 8, 0, 38)
@@ -126,24 +128,24 @@ ContentCorner.Parent = ContentBox
 
 -- "You got:" Label
 local TopTextLabel = Instance.new("TextLabel")
-TopTextLabel.Size = UDim2.new(1, 0, 0, 16)
-TopTextLabel.Position = UDim2.new(0, 0, 0, 8)
+TopTextLabel.Size = UDim2.new(1, 0, 0, 14)
+TopTextLabel.Position = UDim2.new(0, 0, 0, 5)
 TopTextLabel.BackgroundTransparency = 1
 TopTextLabel.Text = "You got:"
 TopTextLabel.TextColor3 = Color3.fromRGB(140, 140, 155)
-TopTextLabel.TextSize = 12
+TopTextLabel.TextSize = 11
 TopTextLabel.Font = Enum.Font.GothamMedium
 TopTextLabel.TextXAlignment = Enum.TextXAlignment.Center
 TopTextLabel.Parent = ContentBox
 
 -- "[Colour here]" Label (Centered, Big & Bold)
 local ValueTextLabel = Instance.new("TextLabel")
-ValueTextLabel.Size = UDim2.new(1, 0, 0, 24)
-ValueTextLabel.Position = UDim2.new(0, 0, 0, 24)
+ValueTextLabel.Size = UDim2.new(1, 0, 0, 20)
+ValueTextLabel.Position = UDim2.new(0, 0, 0, 18)
 ValueTextLabel.BackgroundTransparency = 1
 ValueTextLabel.Text = "Waiting for colour. . ."
 ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-ValueTextLabel.TextSize = 15
+ValueTextLabel.TextSize = 14
 ValueTextLabel.Font = Enum.Font.GothamBold
 ValueTextLabel.TextXAlignment = Enum.TextXAlignment.Center
 ValueTextLabel.Parent = ContentBox
@@ -151,15 +153,16 @@ ValueTextLabel.Parent = ContentBox
 -- Create Auto Farm Toggle Button inside Hub
 local ToggleButton = Instance.new("TextButton")
 ToggleButton.Name = "ToggleButton"
-ToggleButton.Size = UDim2.new(1, -16, 0, 32)
-ToggleButton.Position = UDim2.new(0, 8, 0, 56)
+ToggleButton.Size = UDim2.new(1, -12, 0, 26)
+ToggleButton.Position = UDim2.new(0, 6, 0, 41)
 ToggleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
 ToggleButton.BorderSizePixel = 0
 ToggleButton.Text = "Auto Farm: OFF"
 ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-ToggleButton.TextSize = 12
+ToggleButton.TextSize = 11
 ToggleButton.Font = Enum.Font.GothamBold
 ToggleButton.Active = true
+ToggleButton.ZIndex = 2
 ToggleButton.Parent = ContentBox
 
 local ButtonCorner = Instance.new("UICorner")
@@ -168,38 +171,142 @@ ButtonCorner.Parent = ToggleButton
 
 -- Delay Adjustment Label & Input Box Container
 local DelayLabel = Instance.new("TextLabel")
-DelayLabel.Size = UDim2.new(0, 120, 0, 28)
-DelayLabel.Position = UDim2.new(0, 10, 0, 96)
+DelayLabel.Size = UDim2.new(0, 110, 0, 22)
+DelayLabel.Position = UDim2.new(0, 6, 0, 71)
 DelayLabel.BackgroundTransparency = 1
 DelayLabel.Text = "Reset Delay (s):"
 DelayLabel.TextColor3 = Color3.fromRGB(180, 180, 195)
-DelayLabel.TextSize = 12
+DelayLabel.TextSize = 11
 DelayLabel.Font = Enum.Font.GothamMedium
 DelayLabel.TextXAlignment = Enum.TextXAlignment.Left
 DelayLabel.Parent = ContentBox
 
 local DelayBox = Instance.new("TextBox")
 DelayBox.Name = "DelayBox"
-DelayBox.Size = UDim2.new(0, 80, 0, 28)
-DelayBox.Position = UDim2.new(1, -90, 0, 96)
+DelayBox.Size = UDim2.new(0, 80, 0, 22)
+DelayBox.Position = UDim2.new(1, -86, 0, 71)
 DelayBox.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
 DelayBox.BorderSizePixel = 0
 DelayBox.Text = "2"
 DelayBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-DelayBox.TextSize = 13
+DelayBox.TextSize = 12
 DelayBox.Font = Enum.Font.GothamBold
 DelayBox.ClearTextOnFocus = false
+DelayBox.ZIndex = 2
 DelayBox.Parent = ContentBox
 
 local BoxCorner = Instance.new("UICorner")
 BoxCorner.CornerRadius = UDim.new(0, 6)
 BoxCorner.Parent = DelayBox
 
--- Variables for Farmer State
+-- Stats Tracker Display Section
+local StatsLabel = Instance.new("TextLabel")
+StatsLabel.Name = "StatsLabel"
+StatsLabel.Size = UDim2.new(1, -12, 0, 20)
+StatsLabel.Position = UDim2.new(0, 6, 0, 97)
+StatsLabel.BackgroundTransparency = 1
+StatsLabel.Text = "Rolls: 0 | Golds: 0 | Diamonds: 0"
+StatsLabel.TextColor3 = Color3.fromRGB(160, 160, 175)
+StatsLabel.TextSize = 10
+StatsLabel.Font = Enum.Font.GothamSemibold
+StatsLabel.TextXAlignment = Enum.TextXAlignment.Center
+StatsLabel.Parent = ContentBox
+
+-- Unload Hub Button
+local UnloadButton = Instance.new("TextButton")
+UnloadButton.Name = "UnloadButton"
+UnloadButton.Size = UDim2.new(1, -12, 0, 24)
+UnloadButton.Position = UDim2.new(0, 6, 0, 120)
+UnloadButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
+UnloadButton.BackgroundTransparency = 0.2
+UnloadButton.Text = "Unload Hub"
+UnloadButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+UnloadButton.TextSize = 11
+UnloadButton.Font = Enum.Font.GothamBold
+UnloadButton.Active = true
+UnloadButton.ZIndex = 2
+UnloadButton.Parent = ContentBox
+
+local UnloadCorner = Instance.new("UICorner")
+UnloadCorner.CornerRadius = UDim.new(0, 6)
+UnloadCorner.Parent = UnloadButton
+
+-- ==========================================
+-- ARE YOU SURE? CONFIRMATION OVERLAY PROMPT
+-- ==========================================
+local ConfirmOverlay = Instance.new("Frame")
+ConfirmOverlay.Name = "ConfirmOverlay"
+ConfirmOverlay.Size = UDim2.new(1, 0, 1, 0)
+ConfirmOverlay.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+ConfirmOverlay.BackgroundTransparency = 0.1
+ConfirmOverlay.Visible = false
+ConfirmOverlay.ZIndex = 10
+ConfirmOverlay.Parent = MainFrame
+
+local ConfirmText = Instance.new("TextLabel")
+ConfirmText.Size = UDim2.new(1, 0, 0, 40)
+ConfirmText.Position = UDim2.new(0, 0, 0, 25)
+ConfirmText.BackgroundTransparency = 1
+ConfirmText.Text = "Are you sure you want\nto unload the script hub?"
+ConfirmText.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmText.TextSize = 12
+ConfirmText.Font = Enum.Font.GothamBold
+ConfirmText.ZIndex = 11
+ConfirmText.Parent = ConfirmOverlay
+
+local YesButton = Instance.new("TextButton")
+YesButton.Size = UDim2.new(0, 95, 0, 28)
+YesButton.Position = UDim2.new(0, 15, 0, 85)
+YesButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+YesButton.Text = "Yes, Unload"
+YesButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+YesButton.TextSize = 11
+YesButton.Font = Enum.Font.GothamBold
+YesButton.ZIndex = 11
+YesButton.Parent = ConfirmOverlay
+
+local YesCorner = Instance.new("UICorner")
+YesCorner.CornerRadius = UDim.new(0, 6)
+YesCorner.Parent = YesButton
+
+local NoButton = Instance.new("TextButton")
+NoButton.Size = UDim2.new(0, 95, 0, 28)
+NoButton.Position = UDim2.new(1, -110, 0, 85)
+NoButton.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
+NoButton.Text = "Cancel"
+NoButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+NoButton.TextSize = 11
+NoButton.Font = Enum.Font.GothamBold
+NoButton.ZIndex = 11
+NoButton.Parent = ConfirmOverlay
+
+local NoCorner = Instance.new("UICorner")
+NoCorner.CornerRadius = UDim.new(0, 6)
+NoCorner.Parent = NoButton
+
+-- Unload Button Trigger Logic
+UnloadButton.MouseButton1Click:Connect(function()
+    ConfirmOverlay.Visible = true
+end)
+
+NoButton.MouseButton1Click:Connect(function()
+    ConfirmOverlay.Visible = false
+end)
+
+YesButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Variables for Farmer State & Stats Tracking
 local autoFarmActive = false
 local isLocked = false
 local lastDetectedName = ""
 local resetQueued = false
+
+local totalRolls = 0
+local goldCount = 0
+local diamondCount = 0
+local hasCountedCurrentLife = false
 
 -- Helper function to trigger character reset safely
 local function triggerReset()
@@ -210,25 +317,19 @@ local function triggerReset()
 end
 
 -- Function to completely unlock and set UI back to active farming state
-local function unlockSystem(keepActive)
+local function unlockSystem()
    isLocked = false
    resetQueued = false
-   if keepActive then
-      autoFarmActive = true
-      ToggleButton.Text = "Auto Farm: ON"
-      TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(40, 160, 80)}):Play()
-   else
-      autoFarmActive = false
-      ToggleButton.Text = "Auto Farm: OFF"
-      TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
-   end
    lastDetectedName = ""
+   autoFarmActive = false
+   ToggleButton.Text = "Auto Farm: OFF"
+   TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
 end
 
--- Toggle Button Logic
+-- Toggle Button Logic (Fixed to properly process unlock clicks)
 ToggleButton.MouseButton1Click:Connect(function()
    if isLocked then
-      unlockSystem(false)
+      unlockSystem()
       return
    end
 
@@ -270,7 +371,7 @@ MinimizeButton.MouseButton1Click:Connect(function()
     else
         MinimizeButton.Text = "-"
         ContentBox.Visible = true
-        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 195)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 220)}):Play()
     end
 end)
 
@@ -303,7 +404,7 @@ UserInputService.InputChanged:Connect(function(input)
    end
 end)
 
--- Color matching function with rare detection formatting
+-- Color matching function with statistics tracking
 local function getReadableColorName(color)
     local r, g, b = math.floor(color.R * 255), math.floor(color.G * 255), math.floor(color.B * 255)
 
@@ -328,14 +429,16 @@ end
 
 -- Track character death: reset states safely
 LocalPlayer.CharacterAdded:Connect(function(newChar)
-    local wasLocked = isLocked
-    local shouldKeepActive = autoFarmActive or wasLocked
-    
-    unlockSystem(shouldKeepActive)
-    
-    ValueTextLabel.Text = "Waiting for colour. . ."
-    ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-    TweenService:Create(AccentBar, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(80, 140, 255)}):Play()
+    if not isLocked then
+        hasCountedCurrentLife = false
+        lastDetectedName = ""
+        ValueTextLabel.Text = "Waiting for colour. . ."
+        ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+        TweenService:Create(AccentBar, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(80, 140, 255)}):Play()
+    else
+        -- If it was locked on a rare find, preserve the lock screen upon respawn
+        hasCountedCurrentLife = false
+    end
 end)
 
 -- Helper function to check if player has morphed into a slime
@@ -351,8 +454,10 @@ local function isInfestedOrSlime(character)
     return false
 end
 
--- Combined Ultra-Fast Color Identifier & Auto-Farmer Loop with Adjustable User Delay
+-- Combined Ultra-Fast Color Identifier & Auto-Farmer Loop with Stats Tracker
 RunService.RenderStepped:Connect(function()
+   if not ScreenGui.Parent then return end
+
    local character = LocalPlayer.Character
    if not character or not character:FindFirstChild("Humanoid") or character.Humanoid.Health <= 0 then
       if lastDetectedName ~= "" and not isLocked then
@@ -380,6 +485,17 @@ RunService.RenderStepped:Connect(function()
    end
    
    if foundColor then
+      if not hasCountedCurrentLife then
+         hasCountedCurrentLife = true
+         totalRolls = totalRolls + 1
+         if string.find(foundColor, "GOLD") then
+            goldCount = goldCount + 1
+         elseif string.find(foundColor, "DIAMOND") then
+            diamondCount = diamondCount + 1
+         end
+         StatsLabel.Text = string.format("Rolls: %d | Golds: %d | Diamonds: %d", totalRolls, goldCount, diamondCount)
+      end
+
       if lastDetectedName ~= foundColor then
          lastDetectedName = foundColor
          ValueTextLabel.Text = foundColor
