@@ -18,10 +18,10 @@ ScreenGui.Parent = CoreGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.ResetOnSpawn = false
 
--- Create Main Frame
+-- Create Main Frame (Slightly taller to neatly fit the dynamic odds notes)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 260, 0, 220)
+MainFrame.Size = UDim2.new(0, 260, 0, 245)
 MainFrame.Position = UDim2.new(0.5, -130, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
@@ -70,7 +70,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -75, 1, 0)
 Title.Position = UDim2.new(0, 12, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "✨ Slime Hub & Stats"
+Title.Text = "✨ Slime Hub & Odds"
 Title.TextColor3 = Color3.fromRGB(240, 240, 245)
 Title.TextSize = 13
 Title.Font = Enum.Font.GothamBold
@@ -212,11 +212,24 @@ StatsLabel.Font = Enum.Font.GothamSemibold
 StatsLabel.TextXAlignment = Enum.TextXAlignment.Center
 StatsLabel.Parent = ContentBox
 
+-- Server Odds Note Label (Dynamic based on player count)
+local OddsLabel = Instance.new("TextLabel")
+OddsLabel.Name = "OddsLabel"
+OddsLabel.Size = UDim2.new(1, -12, 0, 20)
+OddsLabel.Position = UDim2.new(0, 6, 0, 117)
+OddsLabel.BackgroundTransparency = 1
+OddsLabel.Text = "Server Odds: Loading..."
+OddsLabel.TextColor3 = Color3.fromRGB(255, 200, 80)
+OddsLabel.TextSize = 9
+OddsLabel.Font = Enum.Font.GothamMedium
+OddsLabel.TextXAlignment = Enum.TextXAlignment.Center
+OddsLabel.Parent = ContentBox
+
 -- Unload Hub Button
 local UnloadButton = Instance.new("TextButton")
 UnloadButton.Name = "UnloadButton"
-UnloadButton.Size = UDim2.new(1, -12, 0, 24)
-UnloadButton.Position = UDim2.new(0, 6, 0, 120)
+UnloadButton.Size = UDim2.new(1, -12, 0, 22)
+UnloadButton.Position = UDim2.new(0, 6, 0, 140)
 UnloadButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
 UnloadButton.BackgroundTransparency = 0.2
 UnloadButton.Text = "Unload Hub"
@@ -308,6 +321,20 @@ local goldCount = 0
 local diamondCount = 0
 local hasCountedCurrentLife = false
 
+-- Dynamic Server Odds Calculator
+local function updateServerOdds()
+    local playerCount = #Players:GetPlayers()
+    if playerCount >= 15 then
+        OddsLabel.Text = "Odds: Gold (1/250) | Dia (1/500) [Server: 15+]"
+    else
+        OddsLabel.Text = "Odds: Gold (1/750) | Dia (1/1500) [Server: <15]"
+    end
+end
+
+Players.PlayerAdded:Connect(updateServerOdds)
+Players.PlayerRemoving:Connect(updateServerOdds)
+updateServerOdds()
+
 -- Helper function to trigger character reset safely
 local function triggerReset()
    local character = LocalPlayer.Character
@@ -326,7 +353,7 @@ local function unlockSystem()
    TweenService:Create(ToggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45, 45, 55)}):Play()
 end
 
--- Toggle Button Logic (Fixed to properly process unlock clicks)
+-- Toggle Button Logic
 ToggleButton.MouseButton1Click:Connect(function()
    if isLocked then
       unlockSystem()
@@ -436,7 +463,6 @@ LocalPlayer.CharacterAdded:Connect(function(newChar)
         ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
         TweenService:Create(AccentBar, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(80, 140, 255)}):Play()
     else
-        -- If it was locked on a rare find, preserve the lock screen upon respawn
         hasCountedCurrentLife = false
     end
 end)
