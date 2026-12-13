@@ -18,10 +18,10 @@ ScreenGui.Parent = CoreGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.ResetOnSpawn = false
 
--- Create Main Frame (Slightly expanded height to fit chances cleanly)
+-- Create Main Frame
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 260, 0, 255)
+MainFrame.Size = UDim2.new(0, 260, 0, 220)
 MainFrame.Position = UDim2.new(0.5, -130, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
@@ -196,7 +196,7 @@ BoxCorner.Parent = DelayBox
 
 local StatsLabel = Instance.new("TextLabel")
 StatsLabel.Name = "StatsLabel"
-StatsLabel.Size = UDim2.new(1, -12, 0, 16)
+StatsLabel.Size = UDim2.new(1, -12, 0, 20)
 StatsLabel.Position = UDim2.new(0, 6, 0, 97)
 StatsLabel.BackgroundTransparency = 1
 StatsLabel.Text = "Rolls: 0 | Golds: 0 | Diamonds: 0"
@@ -206,35 +206,10 @@ StatsLabel.Font = Enum.Font.GothamSemibold
 StatsLabel.TextXAlignment = Enum.TextXAlignment.Center
 StatsLabel.Parent = ContentBox
 
--- Dynamic Odds Labels
-local GoldChanceLabel = Instance.new("TextLabel")
-GoldChanceLabel.Name = "GoldChanceLabel"
-GoldChanceLabel.Size = UDim2.new(1, -12, 0, 16)
-GoldChanceLabel.Position = UDim2.new(0, 6, 0, 116)
-GoldChanceLabel.BackgroundTransparency = 1
-GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%)"
-GoldChanceLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
-GoldChanceLabel.TextSize = 10
-GoldChanceLabel.Font = Enum.Font.GothamBold
-GoldChanceLabel.TextXAlignment = Enum.TextXAlignment.Center
-GoldChanceLabel.Parent = ContentBox
-
-local DiaChanceLabel = Instance.new("TextLabel")
-DiaChanceLabel.Name = "DiaChanceLabel"
-DiaChanceLabel.Size = UDim2.new(1, -12, 0, 16)
-DiaChanceLabel.Position = UDim2.new(0, 6, 0, 134)
-DiaChanceLabel.BackgroundTransparency = 1
-DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%)"
-DiaChanceLabel.TextColor3 = Color3.fromRGB(0, 242, 247)
-DiaChanceLabel.TextSize = 10
-DiaChanceLabel.Font = Enum.Font.GothamBold
-DiaChanceLabel.TextXAlignment = Enum.TextXAlignment.Center
-DiaChanceLabel.Parent = ContentBox
-
 local UnloadButton = Instance.new("TextButton")
 UnloadButton.Name = "UnloadButton"
 UnloadButton.Size = UDim2.new(1, -12, 0, 24)
-UnloadButton.Position = UDim2.new(0, 6, 0, 155)
+UnloadButton.Position = UDim2.new(0, 6, 0, 120)
 UnloadButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
 UnloadButton.BackgroundTransparency = 0.2
 UnloadButton.Text = "Unload Hub"
@@ -315,21 +290,6 @@ local goldCount = 0
 local diamondCount = 0
 local hasCountedCurrentLife = false
 
--- Dynamic Server Odds Updater
-local function updateServerOdds()
-    local playerCount = #Players:GetPlayers()
-    if playerCount >= 15 then
-        GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%)"
-        DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%)"
-    else
-        GoldChanceLabel.Text = "Gold chance - 1/750 (0.13%)"
-        DiaChanceLabel.Text = "Dia chance - 1/1500 (0.07%)"
-    end
-end
-Players.PlayerAdded:Connect(updateServerOdds)
-Players.PlayerRemoving:Connect(updateServerOdds)
-updateServerOdds()
-
 -- Helper function to trigger character reset safely
 local function triggerReset()
    local character = LocalPlayer.Character
@@ -393,7 +353,7 @@ MinimizeButton.MouseButton1Click:Connect(function()
     else
         MinimizeButton.Text = "-"
         ContentBox.Visible = true
-        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 255)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 220)}):Play()
     end
 end)
 
