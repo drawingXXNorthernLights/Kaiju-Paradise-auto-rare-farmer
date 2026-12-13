@@ -18,10 +18,10 @@ ScreenGui.Parent = CoreGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.ResetOnSpawn = false
 
--- Create Main Compact Frame with Modern Glass Aesthetic (Tightly cropped height)
+-- Create Main Compact Frame (Height set to 175 for a compact, perfectly cropped fit)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 250, 0, 155)
+MainFrame.Size = UDim2.new(0, 250, 0, 175)
 MainFrame.Position = UDim2.new(0.5, -125, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
@@ -39,7 +39,7 @@ UIStroke.Parent = MainFrame
 
 -- Top Bar (Draggable Area)
 local TopBar = Instance.new("Frame")
-TopBar.Size = UDim2.new(1, 0, 0, 30)
+TopBar.Size = UDim2.new(1, 0, 0, 28)
 TopBar.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
 TopBar.BorderSizePixel = 0
 TopBar.Active = true
@@ -68,53 +68,53 @@ AccentBar.Parent = TopBar
 -- Title Text
 local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -75, 1, 0)
-Title.Position = UDim2.new(0, 12, 0, 0)
+Title.Position = UDim2.new(0, 10, 0, 0)
 Title.BackgroundTransparency = 1
 Title.Text = "✨ Slime Hub"
 Title.TextColor3 = Color3.fromRGB(240, 240, 245)
-Title.TextSize = 13
+Title.TextSize = 12
 Title.Font = Enum.Font.GothamBold
 Title.TextXAlignment = Enum.TextXAlignment.Left
 Title.Parent = TopBar
 
 -- Close Button (X)
 local CloseButton = Instance.new("TextButton")
-CloseButton.Size = UDim2.new(0, 22, 0, 22)
-CloseButton.Position = UDim2.new(1, -26, 0.5, -11)
+CloseButton.Size = UDim2.new(0, 20, 0, 20)
+CloseButton.Position = UDim2.new(1, -24, 0.5, -10)
 CloseButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
 CloseButton.BackgroundTransparency = 0.2
 CloseButton.Text = "×"
 CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseButton.TextSize = 15
+CloseButton.TextSize = 14
 CloseButton.Font = Enum.Font.GothamBold
 CloseButton.Active = true
 CloseButton.Parent = TopBar
 
 local CloseCorner = Instance.new("UICorner")
-CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.CornerRadius = UDim.new(0, 5)
 CloseCorner.Parent = CloseButton
 
 -- Minimize Button (-)
 local MinimizeButton = Instance.new("TextButton")
-MinimizeButton.Size = UDim2.new(0, 22, 0, 22)
-MinimizeButton.Position = UDim2.new(1, -52, 0.5, -11)
+MinimizeButton.Size = UDim2.new(0, 20, 0, 20)
+MinimizeButton.Position = UDim2.new(1, -48, 0.5, -10)
 MinimizeButton.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
 MinimizeButton.BackgroundTransparency = 0.2
 MinimizeButton.Text = "-"
 MinimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-MinimizeButton.TextSize = 13
+MinimizeButton.TextSize = 12
 MinimizeButton.Font = Enum.Font.GothamBold
 MinimizeButton.Active = true
 MinimizeButton.Parent = TopBar
 
 local MinCorner = Instance.new("UICorner")
-MinCorner.CornerRadius = UDim.new(0, 6)
+MinCorner.CornerRadius = UDim.new(0, 5)
 MinCorner.Parent = MinimizeButton
 
 -- Inner Content Background Container
 local ContentBox = Instance.new("Frame")
-ContentBox.Size = UDim2.new(1, -16, 1, -38)
-ContentBox.Position = UDim2.new(0, 8, 0, 34)
+ContentBox.Size = UDim2.new(1, -16, 1, -36)
+ContentBox.Position = UDim2.new(0, 8, 0, 32)
 ContentBox.BackgroundColor3 = Color3.fromRGB(16, 16, 20)
 ContentBox.BorderSizePixel = 0
 ContentBox.Active = true
@@ -127,7 +127,7 @@ ContentCorner.Parent = ContentBox
 -- "You got:" Label
 local TopTextLabel = Instance.new("TextLabel")
 TopTextLabel.Size = UDim2.new(1, 0, 0, 14)
-TopTextLabel.Position = UDim2.new(0, 0, 0, 5)
+TopTextLabel.Position = UDim2.new(0, 0, 0, 4)
 TopTextLabel.BackgroundTransparency = 1
 TopTextLabel.Text = "You got:"
 TopTextLabel.TextColor3 = Color3.fromRGB(140, 140, 155)
@@ -138,12 +138,12 @@ TopTextLabel.Parent = ContentBox
 
 -- "[Colour here]" Label (Centered, Big & Bold)
 local ValueTextLabel = Instance.new("TextLabel")
-ValueTextLabel.Size = UDim2.new(1, 0, 0, 22)
-ValueTextLabel.Position = UDim2.new(0, 0, 0, 17)
+ValueTextLabel.Size = UDim2.new(1, 0, 0, 20)
+ValueTextLabel.Position = UDim2.new(0, 0, 0, 16)
 ValueTextLabel.BackgroundTransparency = 1
 ValueTextLabel.Text = "Waiting for colour. . ."
 ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-ValueTextLabel.TextSize = 14
+ValueTextLabel.TextSize = 13
 ValueTextLabel.Font = Enum.Font.GothamBold
 ValueTextLabel.TextXAlignment = Enum.TextXAlignment.Center
 ValueTextLabel.Parent = ContentBox
@@ -151,8 +151,8 @@ ValueTextLabel.Parent = ContentBox
 -- Create Auto Farm Toggle Button inside Hub
 local ToggleButton = Instance.new("TextButton")
 ToggleButton.Name = "ToggleButton"
-ToggleButton.Size = UDim2.new(1, -12, 0, 26)
-ToggleButton.Position = UDim2.new(0, 6, 0, 43)
+ToggleButton.Size = UDim2.new(1, -12, 0, 24)
+ToggleButton.Position = UDim2.new(0, 6, 0, 38)
 ToggleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
 ToggleButton.BorderSizePixel = 0
 ToggleButton.Text = "Auto Farm: OFF"
@@ -163,13 +163,13 @@ ToggleButton.Active = true
 ToggleButton.Parent = ContentBox
 
 local ButtonCorner = Instance.new("UICorner")
-ButtonCorner.CornerRadius = UDim.new(0, 6)
+ButtonCorner.CornerRadius = UDim.new(0, 5)
 ButtonCorner.Parent = ToggleButton
 
 -- Delay Adjustment Label & Input Box Container
 local DelayLabel = Instance.new("TextLabel")
-DelayLabel.Size = UDim2.new(0, 110, 0, 24)
-DelayLabel.Position = UDim2.new(0, 6, 0, 73)
+DelayLabel.Size = UDim2.new(0, 110, 0, 22)
+DelayLabel.Position = UDim2.new(0, 6, 0, 66)
 DelayLabel.BackgroundTransparency = 1
 DelayLabel.Text = "Reset Delay (s):"
 DelayLabel.TextColor3 = Color3.fromRGB(180, 180, 195)
@@ -180,8 +180,8 @@ DelayLabel.Parent = ContentBox
 
 local DelayBox = Instance.new("TextBox")
 DelayBox.Name = "DelayBox"
-DelayBox.Size = UDim2.new(0, 80, 0, 24)
-DelayBox.Position = UDim2.new(1, -86, 0, 73)
+DelayBox.Size = UDim2.new(0, 75, 0, 22)
+DelayBox.Position = UDim2.new(1, -81, 0, 66)
 DelayBox.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
 DelayBox.BorderSizePixel = 0
 DelayBox.Text = "2"
@@ -192,7 +192,7 @@ DelayBox.ClearTextOnFocus = false
 DelayBox.Parent = ContentBox
 
 local BoxCorner = Instance.new("UICorner")
-BoxCorner.CornerRadius = UDim.new(0, 6)
+BoxCorner.CornerRadius = UDim.new(0, 5)
 BoxCorner.Parent = DelayBox
 
 -- Variables for Farmer State
@@ -265,12 +265,12 @@ MinimizeButton.MouseButton1Click:Connect(function()
     minimized = not minimized
     if minimized then
         MinimizeButton.Text = "+"
-        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 250, 0, 30)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 250, 0, 28)}):Play()
         ContentBox.Visible = false
     else
         MinimizeButton.Text = "-"
         ContentBox.Visible = true
-        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 250, 0, 195)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 250, 0, 175)}):Play()
     end
 end)
 
