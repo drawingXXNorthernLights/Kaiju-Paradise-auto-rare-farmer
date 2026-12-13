@@ -18,10 +18,10 @@ ScreenGui.Parent = CoreGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.ResetOnSpawn = false
 
--- Create Main Frame (Adjusted height to fit the expanded layout neatly)
+-- Create Main Frame (Taller to comfortably fit the chance readouts)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 260, 0, 275)
+MainFrame.Size = UDim2.new(0, 260, 0, 285)
 MainFrame.Position = UDim2.new(0.5, -130, 0.2, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 MainFrame.BorderSizePixel = 0
@@ -129,7 +129,7 @@ ContentCorner.Parent = ContentBox
 -- "You got:" Label
 local TopTextLabel = Instance.new("TextLabel")
 TopTextLabel.Size = UDim2.new(1, 0, 0, 14)
-TopTextLabel.Position = UDim2.new(0, 0, 0, 5)
+TopTextLabel.Position = UDim2.new(0, 0, 0, 4)
 TopTextLabel.BackgroundTransparency = 1
 TopTextLabel.Text = "You got:"
 TopTextLabel.TextColor3 = Color3.fromRGB(140, 140, 155)
@@ -141,7 +141,7 @@ TopTextLabel.Parent = ContentBox
 -- "[Colour here]" Label (Centered, Big & Bold)
 local ValueTextLabel = Instance.new("TextLabel")
 ValueTextLabel.Size = UDim2.new(1, 0, 0, 20)
-ValueTextLabel.Position = UDim2.new(0, 0, 0, 18)
+ValueTextLabel.Position = UDim2.new(0, 0, 0, 16)
 ValueTextLabel.BackgroundTransparency = 1
 ValueTextLabel.Text = "Waiting for colour. . ."
 ValueTextLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
@@ -154,7 +154,7 @@ ValueTextLabel.Parent = ContentBox
 local ToggleButton = Instance.new("TextButton")
 ToggleButton.Name = "ToggleButton"
 ToggleButton.Size = UDim2.new(1, -12, 0, 26)
-ToggleButton.Position = UDim2.new(0, 6, 0, 41)
+ToggleButton.Position = UDim2.new(0, 6, 0, 38)
 ToggleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
 ToggleButton.BorderSizePixel = 0
 ToggleButton.Text = "Auto Farm: OFF"
@@ -172,7 +172,7 @@ ButtonCorner.Parent = ToggleButton
 -- Delay Adjustment Label & Input Box Container
 local DelayLabel = Instance.new("TextLabel")
 DelayLabel.Size = UDim2.new(0, 110, 0, 22)
-DelayLabel.Position = UDim2.new(0, 6, 0, 71)
+DelayLabel.Position = UDim2.new(0, 6, 0, 67)
 DelayLabel.BackgroundTransparency = 1
 DelayLabel.Text = "Reset Delay (s):"
 DelayLabel.TextColor3 = Color3.fromRGB(180, 180, 195)
@@ -184,7 +184,7 @@ DelayLabel.Parent = ContentBox
 local DelayBox = Instance.new("TextBox")
 DelayBox.Name = "DelayBox"
 DelayBox.Size = UDim2.new(0, 80, 0, 22)
-DelayBox.Position = UDim2.new(1, -86, 0, 71)
+DelayBox.Position = UDim2.new(1, -86, 0, 67)
 DelayBox.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
 DelayBox.BorderSizePixel = 0
 DelayBox.Text = "2"
@@ -203,7 +203,7 @@ BoxCorner.Parent = DelayBox
 local StatsLabel = Instance.new("TextLabel")
 StatsLabel.Name = "StatsLabel"
 StatsLabel.Size = UDim2.new(1, -12, 0, 18)
-StatsLabel.Position = UDim2.new(0, 6, 0, 97)
+StatsLabel.Position = UDim2.new(0, 6, 0, 92)
 StatsLabel.BackgroundTransparency = 1
 StatsLabel.Text = "Rolls: 0 | Golds: 0 | Diamonds: 0"
 StatsLabel.TextColor3 = Color3.fromRGB(160, 160, 175)
@@ -216,7 +216,7 @@ StatsLabel.Parent = ContentBox
 local GoldChanceLabel = Instance.new("TextLabel")
 GoldChanceLabel.Name = "GoldChanceLabel"
 GoldChanceLabel.Size = UDim2.new(1, -12, 0, 18)
-GoldChanceLabel.Position = UDim2.new(0, 6, 0, 117)
+GoldChanceLabel.Position = UDim2.new(0, 6, 0, 112)
 GoldChanceLabel.BackgroundTransparency = 1
 GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%)"
 GoldChanceLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
@@ -229,7 +229,7 @@ GoldChanceLabel.Parent = ContentBox
 local DiaChanceLabel = Instance.new("TextLabel")
 DiaChanceLabel.Name = "DiaChanceLabel"
 DiaChanceLabel.Size = UDim2.new(1, -12, 0, 18)
-DiaChanceLabel.Position = UDim2.new(0, 6, 0, 137)
+DiaChanceLabel.Position = UDim2.new(0, 6, 0, 132)
 DiaChanceLabel.BackgroundTransparency = 1
 DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%)"
 DiaChanceLabel.TextColor3 = Color3.fromRGB(0, 242, 247)
@@ -242,7 +242,7 @@ DiaChanceLabel.Parent = ContentBox
 local UnloadButton = Instance.new("TextButton")
 UnloadButton.Name = "UnloadButton"
 UnloadButton.Size = UDim2.new(1, -12, 0, 24)
-UnloadButton.Position = UDim2.new(0, 6, 0, 160)
+UnloadButton.Position = UDim2.new(0, 6, 0, 154)
 UnloadButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
 UnloadButton.BackgroundTransparency = 0.2
 UnloadButton.Text = "Unload Hub"
@@ -338,11 +338,11 @@ local hasCountedCurrentLife = false
 local function updateServerOdds()
     local playerCount = #Players:GetPlayers()
     if playerCount >= 15 then
-        GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%) [15+ Players]"
-        DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%) [15+ Players]"
+        GoldChanceLabel.Text = "Gold chance - 1/250 (0.4%)"
+        DiaChanceLabel.Text = "Dia chance - 1/500 (0.2%)"
     else
-        GoldChanceLabel.Text = "Gold chance - 1/750 (0.13%) [<15 Players]"
-        DiaChanceLabel.Text = "Dia chance - 1/1500 (0.07%) [<15 Players]"
+        GoldChanceLabel.Text = "Gold chance - 1/750 (0.13%)"
+        DiaChanceLabel.Text = "Dia chance - 1/1500 (0.07%)"
     end
 end
 
@@ -413,7 +413,7 @@ MinimizeButton.MouseButton1Click:Connect(function()
     else
         MinimizeButton.Text = "-"
         ContentBox.Visible = true
-        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 275)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.25), {Size = UDim2.new(0, 260, 0, 285)}):Play()
     end
 end)
 
